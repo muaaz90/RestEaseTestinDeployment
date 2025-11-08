@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tenant Register - RentEase</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script src="theme.js"></script>
+</head>
+
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center" href="#">
+        <img src="images\\logo.png" alt="RentEase Logo" class="logo me-2">
+        RentEase
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="cross-login.html">Login</a></li>
+          <li class="nav-item"><a class="nav-link active" href="cross-register.html">Register Types</a></li>
+        </ul>
+      </div>
+      <button id="theme-toggle" class="btn btn-outline-light ms-3">
+        <i id="theme-icon" class="bi bi-moon-fill"></i>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Tenant Register Section -->
+  <section class="auth-section py-5">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-md-6 col-lg-5">
+          <div class="auth-card">
+            <div class="text-center mb-4">
+              <div class="register-type-badge mb-3">
+                <i class="bi bi-person-plus-fill text-primary me-2"></i>
+                <span class="badge bg-primary">Tenant Registration</span>
+              </div>
+              <h2>Join as Tenant</h2>
+              <p class="text-muted">Create your tenant account to find perfect rental properties</p>
+            </div>
+
+            <form id="tenantRegisterForm">
+              <div class="row">
+                <div class="col-md-6 mb-3">
+                  <label for="firstName" class="form-label">First Name</label>
+                  <input type="text" class="form-control" id="firstName" name="firstName" required>
+                </div>
+                <div class="col-md-6 mb-3">
+                  <label for="lastName" class="form-label">Last Name</label>
+                  <input type="text" class="form-control" id="lastName" name="lastName" required>
+                </div>
+              </div>
+
+              <div class="mb-3">
+                <label for="email" class="form-label">Email Address</label>
+                <input type="email" class="form-control" id="email" name="email" required>
+              </div>
+
+              <div class="mb-3">
+                <label for="phone" class="form-label">Phone Number</label>
+                <input type="tel" class="form-control" id="phone" name="phone" required>
+              </div>
+
+              <div class="mb-3">
+                <label for="password" class="form-label">Password</label>
+                <input type="password" class="form-control" id="password" name="password" required>
+                <div class="form-text">Password must be at least 8 characters long.</div>
+              </div>
+
+              <div class="mb-3">
+                <label for="confirmPassword" class="form-label">Confirm Password</label>
+                <input type="password" class="form-control" id="confirmPassword" name="confirmPassword" required>
+              </div>
+
+              <div class="mb-3 form-check">
+                <input type="checkbox" class="form-check-input" id="agreeTerms" required>
+                <label class="form-check-label" for="agreeTerms">
+                  I agree to the <a href="#" class="text-decoration-none">Terms and Conditions</a>
+                </label>
+              </div>
+
+              <input type="hidden" name="userType" value="tenant">
+
+              <button type="submit" class="btn btn-primary w-100 mb-3">Create Tenant Account</button>
+
+              <div class="text-center">
+                <p class="mb-0">Already have an account? <a href="tenant-login.html" class="text-decoration-none">Login
+                    here</a></p>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-dark text-white text-center py-3">
+    <p>© 2025 RentEase. All Rights Reserved.</p>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="mongo-auth.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      const form = document.getElementById('tenantRegisterForm');
+
+      // Check if coming back from verification
+      const urlParams = new URLSearchParams(window.location.search);
+      const verified = urlParams.get('verified');
+      const verifiedEmail = urlParams.get('email');
+
+      if (verified === 'true' && verifiedEmail) {
+        // Pre-fill email and mark as verified
+        document.getElementById('email').value = verifiedEmail;
+        document.getElementById('email').readOnly = true;
+        sessionStorage.setItem('isEmailVerified', 'true');
+        showAlert('Email verified successfully! You can now complete your registration.', 'success');
+      }
+
+      form.addEventListener('submit', async function (e) {
+        e.preventDefault();
+
+        const email = document.getElementById('email').value;
+        const isEmailVerified = sessionStorage.getItem('isEmailVerified') === 'true';
+
+        // If email not verified, send OTP first
+        if (!isEmailVerified) {
+          await sendOTPAndRedirect(email);
+          return;
+        }
+
+        // If email verified, proceed with registration
+        await completeRegistration();
+      });
+    });
+
+    async function sendOTPAndRedirect(email) {
+      try {
+        const response = await fetch('http://localhost:3000/api/tenant/send-otp', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({ email })
+        });
+
+        const result = await response.json();
+
+        if (result.success) {
+          // Store email for verification page
+          sessionStorage.setItem('pendingVerificationEmail', email);
+          // Redirect to verification page
+          window.location.href = `tenant-verify-email.html?email=${encodeURIComponent(email)}`;
+        } else {
+          showAlert(result.message, 'danger');
+        }
+
+      } catch (error) {
+        console.error('Send OTP error:', error);
+        showAlert('Failed to send verification code. Please try again.', 'danger');
+      }
+    }
+
+    async function completeRegistration() {
+      const formData = {
+        firstName: document.getElementById('firstName').value,
+        lastName: document.getElementById('lastName').value,
+        email: document.getElementById('email').value,
+        phone: document.getElementById('phone').value,
+        password: document.getElementById('password').value,
+        confirmPassword: document.getElementById('confirmPassword').value,
+        isEmailVerified: true
+      };
+
+      try {
+        const response = await fetch('http://localhost:3000/api/tenant/register', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify(formData)
+        });
+
+        const result = await response.json();
+
+        if (result.success) {
+          showAlert('Registration successful!', 'success');
+
+          // Store user session
+          sessionStorage.setItem('isLoggedIn', 'true');
+          sessionStorage.setItem('userEmail', formData.email);
+          sessionStorage.setItem('userId', result.data.id);
+          sessionStorage.setItem('userType', 'tenant');
+
+          // Clear verification flags
+          sessionStorage.removeItem('isEmailVerified');
+          sessionStorage.removeItem('pendingVerificationEmail');
+
+          // Redirect to dashboard
+          setTimeout(() => {
+            window.location.href = 'tenant-dashboard.html';
+          }, 1500);
+
+        } else {
+          showAlert(result.message, 'danger');
+        }
+
+      } catch (error) {
+        console.error('Registration error:', error);
+        showAlert('Registration failed. Please try again.', 'danger');
+      }
+    }
+
+    function showAlert(message, type) {
+      const alertDiv = document.createElement('div');
+      alertDiv.className = `alert alert-${type} alert-dismissible fade show`;
+      alertDiv.innerHTML = `
+        ${message}
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    `;
+
+      const form = document.getElementById('tenantRegisterForm');
+      if (form) {
+        form.parentNode.insertBefore(alertDiv, form);
+      }
+    }
+  </script>
+</body>
+
+</html>

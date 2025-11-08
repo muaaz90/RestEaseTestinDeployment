@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Add Property - RentEase</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script src="theme.js"></script>
+</head>
+
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center" href="#">
+        <img src="images\\logo.png" alt="RentEase Logo" class="logo me-2">
+        RentEase
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="owner-dashboard.html">Dashboard</a></li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+              <span id="userEmail"></span>
+            </a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="owner-dashboard.html">My Dashboard</a></li>
+              <li><a class="dropdown-item active" href="add-property.html">Add Property</a></li>
+              <li><a class="dropdown-item" href="manage-properties.html">Manage Properties</a></li>
+              <li><a class="dropdown-item" href="manage-bookings.html">Manage Bookings</a></li>
+              <li>
+                <hr class="dropdown-divider">
+              </li>
+              <li><a class="dropdown-item" href="#" onclick="logout()">Logout</a></li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+      <button id="theme-toggle" class="btn btn-outline-light ms-3">
+        <i id="theme-icon" class="bi bi-moon-fill"></i>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Add Property Section -->
+  <section class="add-property-section py-5">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-lg-8">
+          <div class="card">
+            <div class="card-header">
+              <h4 class="mb-0" id="formTitle">Add New Property</h4>
+              <p class="text-muted mb-0">Fill in the details to list your property</p>
+            </div>
+            <div class="card-body">
+              <form id="propertyForm">
+                <!-- Basic Information -->
+                <div class="mb-4">
+                  <h5>Basic Information</h5>
+                  <div class="row">
+                    <div class="col-md-6 mb-3">
+                      <label for="title" class="form-label">Property Title *</label>
+                      <input type="text" class="form-control" id="title" name="title" required>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                      <label for="type" class="form-label">Property Type *</label>
+                      <select class="form-select" id="type" name="type" required>
+                        <option value="">Select type</option>
+                        <option value="apartment">Apartment</option>
+                        <option value="house">House</option>
+                        <option value="villa">Villa</option>
+                        <option value="pg">PG</option>
+                        <option value="commercial">Commercial</option>
+                        <option value="office">Office</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <div class="row">
+                    <div class="col-md-6 mb-3">
+                      <label for="bedrooms" class="form-label">Bedrooms *</label>
+                      <select class="form-select" id="bedrooms" name="bedrooms" required>
+                        <option value="">Select bedrooms</option>
+                        <option value="0">Studio (0 BHK)</option>
+                        <option value="1">1 BHK</option>
+                        <option value="2">2 BHK</option>
+                        <option value="3">3 BHK</option>
+                        <option value="4">4 BHK</option>
+                        <option value="5">5+ BHK</option>
+                      </select>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                      <label for="bathrooms" class="form-label">Bathrooms *</label>
+                      <select class="form-select" id="bathrooms" name="bathrooms" required>
+                        <option value="">Select bathrooms</option>
+                        <option value="1">1</option>
+                        <option value="2">2</option>
+                        <option value="3">3</option>
+                        <option value="4">4</option>
+                        <option value="5">5+</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <div class="mb-3">
+                    <label for="area" class="form-label">Area (sq ft) *</label>
+                    <input type="number" class="form-control" id="area" name="area" required>
+                  </div>
+                </div>
+
+                <!-- Location Information -->
+                <div class="mb-4">
+                  <h5>Location Information</h5>
+                  <div class="row">
+                    <div class="col-md-6 mb-3">
+                      <label for="location" class="form-label">City *</label>
+                      <input type="text" class="form-control" id="location" name="location" required>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                      <label for="price" class="form-label">Monthly Rent (₹) *</label>
+                      <input type="number" class="form-control" id="price" name="price" required>
+                    </div>
+                  </div>
+
+                  <div class="mb-3">
+                    <label for="address" class="form-label">Full Address *</label>
+                    <textarea class="form-control" id="address" name="address" rows="2" required></textarea>
+                  </div>
+                </div>
+
+                <!-- Property Details Section - Updated for file upload -->
+                <div class="mb-4">
+                  <h5>Property Details</h5>
+                  <div class="mb-3">
+                    <label for="description" class="form-label">Description *</label>
+                    <textarea class="form-control" id="description" name="description" rows="4" required></textarea>
+                  </div>
+
+
+                  <!-- Current Images Display -->
+                  <div id="currentImages" style="display: none;" class="mt-4">
+                    <!-- Images will be populated by JavaScript -->
+                  </div>
+
+                  <!-- Image Upload Section -->
+                  <div class="mb-4">
+                    <h5>Property Images</h5>
+
+                    <!-- Main Image -->
+                    <div class="mb-3">
+                      <label for="mainImage" class="form-label">Main Property Image *</label>
+                      <input type="file" class="form-control" id="mainImage" accept="image/*">
+                      <div class="form-text">This will be the primary image displayed for your property</div>
+                      <div id="mainImagePreview" class="mt-2"></div>
+                    </div>
+
+                    <!-- Additional Images -->
+                    <div class="mb-3">
+                      <label class="form-label">Additional Images</label>
+                      <div id="photoInputs">
+                        <!-- Additional image inputs will be added here -->
+                      </div>
+                      <button type="button" class="btn btn-outline-secondary btn-sm mt-2" onclick="addPhotoInput()">
+                        <i class="bi bi-plus"></i> Add Another Photo
+                      </button>
+                      <div class="form-text">You can add up to 4 additional photos</div>
+                    </div>
+                  </div>
+
+                  <!-- Amenities -->
+                  <div class="mb-4">
+                    <h5>Amenities</h5>
+                    <div class="row">
+                      <div class="col-md-6">
+                        <div class="form-check">
+                          <input class="form-check-input" type="checkbox" id="parking" name="amenities" value="Parking">
+                          <label class="form-check-label" for="parking">Parking</label>
+                        </div>
+                        <div class="form-check">
+                          <input class="form-check-input" type="checkbox" id="security" name="amenities"
+                            value="Security">
+                          <label class="form-check-label" for="security">Security</label>
+                        </div>
+                        <div class="form-check">
+                          <input class="form-check-input" type="checkbox" id="gym" name="amenities" value="Gym">
+                          <label class="form-check-label" for="gym">Gym</label>
+                        </div>
+                        <div class="form-check">
+                          <input class="form-check-input" type="checkbox" id="swimming" name="amenities"
+                            value="Swimming Pool">
+                          <label class="form-check-label" for="swimming">Swimming Pool</label>
+                        </div>
+                        <div class="form-check">
+                          <input class="form-check-input" type="checkbox" id="garden" name="amenities" value="Garden">
+                          <label class="form-check-label" for="garden">Garden</label>
+                        </div>
+                      </div>
+                      <div class="col-md-6">
+                        <div class="form-check">
+                          <input class="form-check-input" type="checkbox" id="wifi" name="amenities" value="WiFi">
+                          <label class="form-check-label" for="wifi">WiFi</label>
+                        </div>
+                        <div class="form-check">
+                          <input class="form-check-input" type="checkbox" id="lift" name="amenities" value="Lift">
+                          <label class="form-check-label" for="lift">Lift</label>
+                        </div>
+                        <div class="form-check">
+                          <input class="form-check-input" type="checkbox" id="balcony" name="amenities" value="Balcony">
+                          <label class="form-check-label" for="balcony">Balcony</label>
+                        </div>
+                        <div class="form-check">
+                          <input class="form-check-input" type="checkbox" id="power" name="amenities"
+                            value="Power Backup">
+                          <label class="form-check-label" for="power">Power Backup</label>
+                        </div>
+                        <div class="form-check">
+                          <input class="form-check-input" type="checkbox" id="water" name="amenities"
+                            value="Water Supply">
+                          <label class="form-check-label" for="water">24/7 Water Supply</label>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Contact Information -->
+                  <div class="mb-4">
+                    <h5>Contact Information</h5>
+                    <div class="row">
+                      <div class="col-md-6 mb-3">
+                        <label for="owner" class="form-label">Owner Name *</label>
+                        <input type="text" class="form-control" id="owner" name="owner" required>
+                      </div>
+                      <div class="col-md-6 mb-3">
+                        <label for="contact" class="form-label">Contact Number *</label>
+                        <input type="tel" class="form-control" id="contact" name="contact" required>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Availability -->
+                  <div class="mb-4">
+                    <h5>Availability</h5>
+                    <div class="form-check">
+                      <input class="form-check-input" type="checkbox" id="available" name="available" checked>
+                      <label class="form-check-label" for="available">
+                        Property is currently available for rent
+                      </label>
+                    </div>
+                  </div>
+
+                  <!-- Submit Buttons -->
+                  <div class="d-flex gap-2">
+                    <button type="submit" class="btn btn-primary" id="submitBtn">
+                      <i class="bi bi-check-circle"></i> <span id="submitText">Add Property</span>
+                    </button>
+                    <a href="landlord-dashboard.html" class="btn btn-outline-secondary">
+                      <i class="bi bi-arrow-left"></i> Cancel
+                    </a>
+                  </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-dark text-white text-center py-3">
+    <p>© 2025 RentEase. All Rights Reserved.</p>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="script.js"></script>
+  <script src="add-property.js"></script>
+</body>
+
+</html>
